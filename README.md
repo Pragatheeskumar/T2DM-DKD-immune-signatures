@@ -13,19 +13,30 @@ expression data are not redistributed; they are public in NCBI GEO (see below).
 
 ## Contents
 
-| Script | Stage(s) | What it does | Manuscript sections |
-|---|---|---|---|
-| `R/00_01_T2DM_Metadata_QC_DEG.R` | 1-2 | GSE164416 metadata, count QC, filtering, DESeq2 primary model (T2DM vs non-diabetic) and S1/S2 sensitivity models | 2.1-2.3, 3.1-3.2 |
-| `R/00_02_DKD_Metadata_QC_DEG_AdvancedControl.R` | 1-2 | GSE142025 metadata, count QC, filtering, DESeq2 primary model (advanced DKD vs control) and S1/S4 sensitivity models | 2.1-2.3, 3.1-3.2 |
-| `R/03_T2DM_ssGSEA_GSEA_ORA.R` | 3-5 | T2DM ssGSEA, GSVA, ORA and fgsea; immune keyword annotation | 2.4, 3.3-3.4 |
-| `R/03_DKD_ssGSEA_GSEA_ORA_AdvancedControl.R` | 3-5 | DKD ssGSEA, GSVA, ORA and fgsea | 2.4, 3.3-3.4 |
-| `R/04_T2DM_WGCNA.R` | 6 | T2DM signed WGCNA, module-trait tests, enrichment, stability | 2.5, 3.5 |
-| `R/04_DKD_WGCNA_AdvancedControl.R` | 6 | DKD signed WGCNA, module-trait tests, enrichment, stability | 2.5, 3.5 |
-| `R/05_T2DM_signature_consolidation_STRICT_PRIMARY_DEG_FIXED.R` | 7 | T2DM gene evidence matrix and Tier 1-3 assignment | 2.6, 3.3 |
-| `R/05_DKD_signature_consolidation_AdvancedControl_STRICT_PRIMARY_DEG_FIXED.R` | 7 | DKD gene evidence matrix and Tier 1-3 assignment | 2.6, 3.3 |
-| `R/06_Cross_disease_integration_and_candidate_prioritization_AdvancedControl.R` | 8-9 | Cross-disease gene, pathway and module integration; overlap tests; strict candidate gate and ranking | 2.6-2.7, 3.6-3.8 |
-| `R/16_Final_shared_immune_inflammation_gene_extraction_AdvancedControl.R` | Final | Three-axis classification (immune dysregulation / activation / inflammation) of the strict candidates | 2.7, 3.9 |
-| `python/07_revised_manuscript_figures.py` | Figures | Redraws manuscript Figures 4, 5, 6, 7 and 10 (value-labelled, 600 dpi) from the saved R outputs | Figures 4-7, 10 |
+### R scripts (`R/`)
+
+**T2DM arm (GSE164416, pancreatic islets)**
+
+- **`00_01_T2DM_Metadata_QC_DEG.R`** (Stages 1-2): metadata, count QC, filtering, DESeq2 primary model (T2DM vs non-diabetic) and S1/S2 sensitivity models. *Manuscript 2.1-2.3, 3.1-3.2.*
+- **`03_T2DM_ssGSEA_GSEA_ORA.R`** (Stages 3-5): ssGSEA, GSVA, ORA and fgsea; immune keyword annotation. *Manuscript 2.4, 3.3-3.4.*
+- **`04_T2DM_WGCNA.R`** (Stage 6): signed WGCNA, module-trait tests, enrichment and stability. *Manuscript 2.5, 3.5.*
+- **`05_T2DM_signature_consolidation_STRICT_PRIMARY_DEG_FIXED.R`** (Stage 7): gene evidence matrix and Tier 1-3 assignment. *Manuscript 2.6, 3.3.*
+
+**DKD arm (GSE142025, kidney biopsies)**
+
+- **`00_02_DKD_Metadata_QC_DEG_AdvancedControl.R`** (Stages 1-2): metadata, count QC, filtering, DESeq2 primary model (advanced DKD vs control) and S1/S4 sensitivity models. *Manuscript 2.1-2.3, 3.1-3.2.*
+- **`03_DKD_ssGSEA_GSEA_ORA_AdvancedControl.R`** (Stages 3-5): ssGSEA, GSVA, ORA and fgsea. *Manuscript 2.4, 3.3-3.4.*
+- **`04_DKD_WGCNA_AdvancedControl.R`** (Stage 6): signed WGCNA, module-trait tests, enrichment and stability. *Manuscript 2.5, 3.5.*
+- **`05_DKD_signature_consolidation_AdvancedControl_STRICT_PRIMARY_DEG_FIXED.R`** (Stage 7): gene evidence matrix and Tier 1-3 assignment. *Manuscript 2.6, 3.3.*
+
+**Cross-disease integration**
+
+- **`06_Cross_disease_integration_and_candidate_prioritization_AdvancedControl.R`** (Stages 8-9): gene, pathway and module integration; overlap tests; strict candidate gate and ranking. *Manuscript 2.6-2.7, 3.6-3.8.*
+- **`16_Final_shared_immune_inflammation_gene_extraction_AdvancedControl.R`** (final stage): three-axis classification (immune dysregulation / activation / inflammation) of the strict candidates. *Manuscript 2.7, 3.9.*
+
+### Python script (`python/`)
+
+- **`07_revised_manuscript_figures.py`**: redraws manuscript Figures 4, 5, 6, 7 and 10 (value-labelled, 600 dpi) from the saved R outputs. Packages are listed in `requirements.txt`.
 
 Script numbers are workflow stage numbers, not a continuous series: the two `00_` scripts each cover Stages 1-2,
 `03_` scripts cover Stages 3-5, and `16_` is the final extraction step run on the Stage 06 outputs.
