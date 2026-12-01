@@ -5,10 +5,10 @@ type: software
 authors:
   - family-names: "M"
     given-names: "Pragatheeskumar"
-    affiliation: "School of Bio sciences and Technology, Vellore Institute of Technology, Vellore, India"
+    affiliation: "School of Bio Sciences and Technology, Vellore Institute of Technology, Vellore, Tamil Nadu, India"
     orcid: "https://orcid.org/0000-0002-7405-1754"
   - family-names: "Isaac"
     given-names: "Arnold Emerson"
-    affiliation: "Department of Bio sciences, School of Bio sciences and Technology, Vellore Institute of Technology, Vellore, India"
+    affiliation: "School of Bio Sciences and Technology, Vellore Institute of Technology, Vellore, Tamil Nadu, India"
 version: "1.0.0"
 date-released: "2026-12-01"

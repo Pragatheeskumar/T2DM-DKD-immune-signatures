@@ -6,7 +6,7 @@ Supplementary Code Archive for the manuscript:
 > transcriptional signatures in type 2 diabetes mellitus and diabetic kidney disease: a cross-tissue transcriptomic
 > integration and candidate-gene prioritization study.*
 
-Department of Bio sciences, School of Bio sciences and Technology, Vellore Institute of Technology, Vellore, India.
+School of Bio Sciences and Technology, Vellore Institute of Technology, Vellore, Tamil Nadu, India.
 
 The archive contains every script used to produce the results, tables and figures in the manuscript. Input
 expression data are not redistributed; they are public in NCBI GEO (see below).
