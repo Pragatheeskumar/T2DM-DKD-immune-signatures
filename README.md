@@ -1,0 +1,100 @@
+# Shared immune and inflammatory signatures in T2DM islets and advanced-DKD kidney: analysis code
+
+Supplementary Code Archive for the manuscript:
+
+> Pragatheeskumar M, Arnold Emerson Isaac. *Shared immune dysregulation, immune activation and inflammatory
+> transcriptional signatures in type 2 diabetes mellitus and diabetic kidney disease: a cross-tissue transcriptomic
+> integration and candidate-gene prioritization study.*
+
+Department of Bio sciences, School of Bio sciences and Technology, Vellore Institute of Technology, Vellore, India.
+
+The archive contains every script used to produce the results, tables and figures in the manuscript. Input
+expression data are not redistributed; they are public in NCBI GEO (see below).
+
+## Contents
+
+| Script | Stage(s) | What it does | Manuscript sections |
+|---|---|---|---|
+| `R/00_01_T2DM_Metadata_QC_DEG.R` | 1-2 | GSE164416 metadata, count QC, filtering, DESeq2 primary model (T2DM vs non-diabetic) and S1/S2 sensitivity models | 2.1-2.3, 3.1-3.2 |
+| `R/00_02_DKD_Metadata_QC_DEG_AdvancedControl.R` | 1-2 | GSE142025 metadata, count QC, filtering, DESeq2 primary model (advanced DKD vs control) and S1/S4 sensitivity models | 2.1-2.3, 3.1-3.2 |
+| `R/03_T2DM_ssGSEA_GSEA_ORA.R` | 3-5 | T2DM ssGSEA, GSVA, ORA and fgsea; immune keyword annotation | 2.4, 3.3-3.4 |
+| `R/03_DKD_ssGSEA_GSEA_ORA_AdvancedControl.R` | 3-5 | DKD ssGSEA, GSVA, ORA and fgsea | 2.4, 3.3-3.4 |
+| `R/04_T2DM_WGCNA.R` | 6 | T2DM signed WGCNA, module-trait tests, enrichment, stability | 2.5, 3.5 |
+| `R/04_DKD_WGCNA_AdvancedControl.R` | 6 | DKD signed WGCNA, module-trait tests, enrichment, stability | 2.5, 3.5 |
+| `R/05_T2DM_signature_consolidation_STRICT_PRIMARY_DEG_FIXED.R` | 7 | T2DM gene evidence matrix and Tier 1-3 assignment | 2.6, 3.3 |
+| `R/05_DKD_signature_consolidation_AdvancedControl_STRICT_PRIMARY_DEG_FIXED.R` | 7 | DKD gene evidence matrix and Tier 1-3 assignment | 2.6, 3.3 |
+| `R/06_Cross_disease_integration_and_candidate_prioritization_AdvancedControl.R` | 8-9 | Cross-disease gene, pathway and module integration; overlap tests; strict candidate gate and ranking | 2.6-2.7, 3.6-3.8 |
+| `R/16_Final_shared_immune_inflammation_gene_extraction_AdvancedControl.R` | Final | Three-axis classification (immune dysregulation / activation / inflammation) of the strict candidates | 2.7, 3.9 |
+| `python/07_revised_manuscript_figures.py` | Figures | Redraws manuscript Figures 4, 5, 6, 7 and 10 (value-labelled, 600 dpi) from the saved R outputs | Figures 4-7, 10 |
+
+Script numbers are workflow stage numbers, not a continuous series: the two `00_` scripts each cover Stages 1-2,
+`03_` scripts cover Stages 3-5, and `16_` is the final extraction step run on the Stage 06 outputs.
+
+Sensitivity-model labels follow one scheme for both cohorts. In DKD, S2 (a separate two-group fit) is not run because
+the primary model already contains only advanced-DKD and control samples, and S3 (clinical-covariate adjustment) is
+not run because age, sex, eGFR and UACR are absent from the GEO metadata.
+
+## Input data (download from GEO)
+
+| Cohort | Files used |
+|---|---|
+| GSE164416 (pancreatic islets) | NCBI-generated raw counts `GSE164416_raw_counts_GRCh38.p13_NCBI.tsv.gz`, series matrix `GSE164416_series_matrix.txt.gz`, SRA run table |
+| GSE142025 (kidney biopsies) | NCBI-generated raw counts `GSE142025_raw_counts_GRCh38.p13_NCBI.tsv.gz`, series matrix `GSE142025_series_matrix.txt.gz`, SRA run table |
+
+NCBI-generated count matrices are available from each series page (*Download RNA-seq counts*); see
+https://www.ncbi.nlm.nih.gov/geo/info/rnaseqcounts.html. Put the three files for each cohort in one folder; the
+scripts find them by name pattern (`raw_counts`, `series_matrix`, `SraRunTable`). Gene symbols are mapped with
+org.Hs.eg.db, so no separate annotation file is needed.
+
+## How to run
+
+Run the scripts in this order from a terminal (or source them in RStudio after setting the working directory).
+Arguments are optional; the defaults shown in each script header are used when they are omitted.
+
+```bash
+# T2DM arm (run inside the folder that holds the GSE164416 files)
+Rscript R/00_01_T2DM_Metadata_QC_DEG.R  <GSE164416_input_dir>  T2DM_DEG_Results
+Rscript R/03_T2DM_ssGSEA_GSEA_ORA.R     T2DM_DEG_Results
+Rscript R/04_T2DM_WGCNA.R               T2DM_DEG_Results
+Rscript R/05_T2DM_signature_consolidation_STRICT_PRIMARY_DEG_FIXED.R  T2DM_DEG_Results
+
+# DKD arm
+Rscript R/00_02_DKD_Metadata_QC_DEG_AdvancedControl.R  <GSE142025_input_dir>  DKD_AdvancedControl_Results_Run01
+Rscript R/03_DKD_ssGSEA_GSEA_ORA_AdvancedControl.R     DKD_AdvancedControl_Results_Run01
+Rscript R/04_DKD_WGCNA_AdvancedControl.R               DKD_AdvancedControl_Results_Run01
+Rscript R/05_DKD_signature_consolidation_AdvancedControl_STRICT_PRIMARY_DEG_FIXED.R  DKD_AdvancedControl_Results_Run01
+
+# Cross-disease integration and final classification
+Rscript R/06_Cross_disease_integration_and_candidate_prioritization_AdvancedControl.R \
+        <path>/T2DM_DEG_Results  <path>/DKD_AdvancedControl_Results_Run01  <path>/Integration_Stage06_AdvancedControl_Run01
+Rscript R/16_Final_shared_immune_inflammation_gene_extraction_AdvancedControl.R \
+        <path>/Integration_Stage06_AdvancedControl_Run01
+
+# Manuscript figures 4, 5, 6, 7 and 10
+python python/07_revised_manuscript_figures.py  <project_root>  figures_out
+```
+
+`<project_root>` for the Python script is the folder that contains `T2D/T2DM_DEG_Results`,
+`DKD/DKD_AdvancedControl_Results_Run01` and `Integration_Stage06_AdvancedControl_Run01`. The original analysis
+used `D:/Objectives PHD T2D and DKD` as the project root, which is the default path in scripts 06 and 16.
+
+Each script writes to a fresh output directory, saves its parameters, input checksums, package versions and
+`sessionInfo()` to a `04_logs` (or `logs`) folder, and uses a fixed random seed (20261012). Script 06 also queries the
+Europe PMC REST API for literature records on each candidate; these records are exported for manual review only and
+do not affect candidate eligibility or ranking. This step needs internet access.
+
+## Software
+
+Analyses were run in R 4.5.2 on Windows 11 (x64). Main packages and versions:
+
+DESeq2 1.50.2, SummarizedExperiment 1.40.0, GSVA 2.4.7, fgsea 1.36.2, limma 3.66.0, GSEABase 1.72.0,
+msigdbr 26.1.1, WGCNA 1.74, dynamicTreeCut 1.63-1, fastcluster 1.3.0, org.Hs.eg.db 3.22.0, BiocParallel 1.44.0,
+igraph 2.2.2, httr 1.4.8, jsonlite 2.0.0, data.table 1.18.0, ggplot2 4.0.1, patchwork 1.3.2, ggrepel 0.9.7,
+pheatmap 1.0.13, scales 1.4.0.
+
+The Python figure script needs Python 3.9 or later with the packages in `python/requirements.txt`.
+
+## Citation
+
+See `CITATION.cff`. If you use this code, please cite the article above and the GitHub release
+(v1.0.0) used for the manuscript.

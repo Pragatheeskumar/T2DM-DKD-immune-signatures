@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article and this archived release."
+title: "Analysis code: shared immune and inflammatory transcriptional signatures in T2DM islets and advanced-DKD kidney"
+type: software
+authors:
+  - family-names: "M"
+    given-names: "Pragatheeskumar"
+    affiliation: "School of Bio sciences and Technology, Vellore Institute of Technology, Vellore, India"
+    orcid: "https://orcid.org/0000-0002-7405-1754"
+  - family-names: "Isaac"
+    given-names: "Arnold Emerson"
+    affiliation: "Department of Bio sciences, School of Bio sciences and Technology, Vellore Institute of Technology, Vellore, India"
+version: "1.0.0"
+date-released: "2026-12-01"
