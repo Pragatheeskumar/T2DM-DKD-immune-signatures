@@ -2,9 +2,7 @@
 
 Supplementary Code Archive for the manuscript:
 
-> Pragatheeskumar M, Arnold Emerson Isaac. *Shared immune dysregulation, immune activation and inflammatory
-> transcriptional signatures in type 2 diabetes mellitus and diabetic kidney disease: a cross-tissue transcriptomic
-> integration and candidate-gene prioritization study.*
+> Pragatheeskumar M, Arnold Emerson Isaac. *Islet and kidney transcriptomes converge on complement and leukocyte immune programs in diabetes*
 
 School of Bio Sciences and Technology, Vellore Institute of Technology, Vellore, Tamil Nadu, India.
 
