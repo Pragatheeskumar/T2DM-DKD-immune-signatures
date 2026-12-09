@@ -90,9 +90,19 @@ python python/07_revised_manuscript_figures.py  <project_root>  figures_out
 used `D:/Objectives PHD T2D and DKD` as the project root, which is the default path in scripts 06 and 16.
 
 Each script writes to a fresh output directory, saves its parameters, input checksums, package versions and
-`sessionInfo()` to a `04_logs` (or `logs`) folder, and uses a fixed random seed (20261012). Script 06 also queries the
-Europe PMC REST API for literature records on each candidate; these records are exported for manual review only and
-do not affect candidate eligibility or ranking. This step needs internet access.
+`sessionInfo()` to a `04_logs` (or `logs`) folder, and uses a fixed random seed (20261012). Script 06 also contains an
+optional STRING protein-interaction step for the top candidates (`PPI_MODE`); it is supporting information only, does
+not affect candidate eligibility or ranking, and was not run for the manuscript (it is skipped when the STRINGdb
+package is not installed). Set `PPI_MODE <- "none"` to switch it off explicitly.
+
+## Outputs and figures
+
+The scripts write more tables and plots than the article uses. Each run saves its full set of
+intermediate results, diagnostic plots and exploratory outputs so that every step can be inspected.
+Only a selected subset appears in the publication: the main-text figures and tables, and the
+65 plots in the Supplementary Figure Atlas (D-001 to D-065). Outputs not shown there were used
+for quality checks or exploration and are not part of the reported results. Manuscript Figures 4,
+5, 6, 7 and 10 were redrawn for publication by `python/07_revised_manuscript_figures.py`.
 
 ## Software
 
@@ -100,7 +110,7 @@ Analyses were run in R 4.5.2 on Windows 11 (x64). Main packages and versions:
 
 DESeq2 1.50.2, SummarizedExperiment 1.40.0, GSVA 2.4.7, fgsea 1.36.2, limma 3.66.0, GSEABase 1.72.0,
 msigdbr 26.1.1, WGCNA 1.74, dynamicTreeCut 1.63-1, fastcluster 1.3.0, org.Hs.eg.db 3.22.0, BiocParallel 1.44.0,
-igraph 2.2.2, httr 1.4.8, jsonlite 2.0.0, data.table 1.18.0, ggplot2 4.0.1, patchwork 1.3.2, ggrepel 0.9.7,
+igraph 2.2.2, ggplot2 4.0.1, patchwork 1.3.2, ggrepel 0.9.7,
 pheatmap 1.0.13, scales 1.4.0.
 
 The Python figure script needs Python 3.9 or later with the packages in `python/requirements.txt`.
